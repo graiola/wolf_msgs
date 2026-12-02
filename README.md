@@ -4,6 +4,13 @@ ROS 2 messages and services for WoLF locomotion, whole-body tasks, estimation an
 the embedded MPC transport. Interfaces are generated with
 `rosidl_default_generators` in the ROS 2 Jazzy ament/colcon workspace.
 
+The compiled interfaces ship in the Docker application image built by
+[wolf-setup](https://github.com/graiola/wolf-setup), alongside the controller,
+planner and robot descriptions. Its entrypoint loads the installed environment;
+deployment does not install a host WoLF workspace. For source development or
+image maintenance, run the following inside a prepared builder/development
+container:
+
 ```bash
 colcon build --packages-select wolf_msgs
 source install/setup.bash
