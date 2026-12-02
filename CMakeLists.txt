@@ -1,131 +1,36 @@
-cmake_minimum_required(VERSION 3.5)
+cmake_minimum_required(VERSION 3.16)
 project(wolf_msgs)
 
-find_package(catkin QUIET)
-find_package(ament_cmake QUIET)
+find_package(ament_cmake REQUIRED)
+find_package(rosidl_default_generators REQUIRED)
+find_package(std_msgs REQUIRED)
+find_package(geometry_msgs REQUIRED)
+find_package(sensor_msgs REQUIRED)
 
-if(${ament_cmake_FOUND})
-
-    find_package(rosidl_default_generators REQUIRED)
-    find_package(std_msgs REQUIRED)
-    find_package(std_srvs REQUIRED)
-    find_package(geometry_msgs REQUIRED)
-    find_package(sensor_msgs REQUIRED)
-    find_package(nav_msgs REQUIRED)
-
-    rosidl_generate_interfaces(${PROJECT_NAME}
-        "msg/MapAnnotation.msg"
-        "msg/MapAnnotations.msg"
-        "msg/CartesianTask.msg"
-        "msg/MpcInput.msg"
-        "msg/MpcObservation.msg"
-        "msg/MpcState.msg"
-        "msg/PosturalTask.msg"
-        "msg/ComTask.msg"
-        "msg/WrenchTask.msg"
-        "msg/ContactForces.msg"
-        "msg/FootHolds.msg"
-        "msg/TerrainEstimation.msg"
-        "msg/FrictionCones.msg"
-        "msg/CapturePoint.msg"
-        "msg/ControllerState.msg"
-        "msg/Cartesian.msg"
-        "msg/Com.msg"
-        "msg/Wrench.msg"
-        "msg/Postural.msg"
-        "msg/Waypoint.msg"
-        "msg/Object.msg"
-        "msg/ObjectArray.msg"
-        "msg/Home.msg"
-        "msg/NavigationExecutionStatus.msg"
-        "srv/Float32.srv"
-        "srv/String.srv"
-        "srv/SetPose.srv"
-        "srv/SetPoseStamped.srv"
-        "srv/TaskInfo.srv"
-        "srv/TaskName.srv"
-        "srv/AddWaypoint.srv"
-        "srv/AddWaypoints.srv"
-        "srv/ComputeInference.srv"
-        "srv/GetNavigationCapabilities.srv"
-        DEPENDENCIES std_msgs std_srvs geometry_msgs nav_msgs sensor_msgs
-        LIBRARY_NAME ${PROJECT_NAME}
-      )
-
-    ament_export_dependencies(rosidl_default_runtime)
-
-    ament_package()
-
-elseif(${catkin_FOUND})
-
-    find_package(std_msgs REQUIRED)
-    find_package(std_srvs REQUIRED)
-    find_package(geometry_msgs REQUIRED)
-    find_package(sensor_msgs REQUIRED)
-    find_package(nav_msgs REQUIRED)
-    find_package(message_generation REQUIRED)
-    find_package(message_runtime REQUIRED)
-
-
-    # wolf_controller messages
-    add_message_files(
-        DIRECTORY
-            msg
-        FILES
-            MpcInput.msg
-            MpcObservation.msg
-            MpcState.msg
-            CartesianTask.msg
-            PosturalTask.msg
-            ComTask.msg
-            WrenchTask.msg
-            ContactForces.msg
-            FootHolds.msg
-            TerrainEstimation.msg
-            FrictionCones.msg
-            CapturePoint.msg
-            ControllerState.msg
-            Cartesian.msg
-            Com.msg
-            Wrench.msg
-            Postural.msg
-    )
-
-    # wolf_navigation messages
-    add_message_files(
-        DIRECTORY
-            msg
-        FILES
-    	    MapAnnotation.msg
-            MapAnnotations.msg
-            Waypoint.msg
-            Object.msg
-            ObjectArray.msg
-            Home.msg
-            NavigationExecutionStatus.msg
-    )
-
-    add_service_files(
-        FILES
-            Float32.srv
-            String.srv
-            SetPose.srv
-            SetPoseStamped.srv
-            TaskInfo.srv
-            TaskName.srv
-            AddWaypoint.srv
-            AddWaypoints.srv
-            ComputeInference.srv
-            GetNavigationCapabilities.srv
-    )
-
-    generate_messages(
-        DEPENDENCIES
-        sensor_msgs
-        geometry_msgs
-        std_msgs
-    )
-
-
-    catkin_package()
-endif()
+rosidl_generate_interfaces(${PROJECT_NAME}
+  "msg/CapturePoint.msg"
+  "msg/Cartesian.msg"
+  "msg/CartesianTask.msg"
+  "msg/Com.msg"
+  "msg/ComTask.msg"
+  "msg/ContactForces.msg"
+  "msg/ControllerState.msg"
+  "msg/FootHolds.msg"
+  "msg/FrictionCones.msg"
+  "msg/MpcInput.msg"
+  "msg/MpcObservation.msg"
+  "msg/MpcState.msg"
+  "msg/Postural.msg"
+  "msg/PosturalTask.msg"
+  "msg/TerrainEstimation.msg"
+  "msg/Wrench.msg"
+  "msg/WrenchTask.msg"
+  "srv/Float32.srv"
+  "srv/SetPose.srv"
+  "srv/SetPoseStamped.srv"
+  "srv/String.srv"
+  "srv/TaskInfo.srv"
+  "srv/TaskName.srv"
+  DEPENDENCIES std_msgs geometry_msgs sensor_msgs)
+ament_export_dependencies(rosidl_default_runtime)
+ament_package()
