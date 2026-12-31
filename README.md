@@ -17,14 +17,23 @@ source install/setup.bash
 ros2 interface show wolf_msgs/msg/MpcObservation
 ```
 
-MPC state, input and observation messages are owned by WoLF and do not depend on
-OCS2 message packages. Task references carry explicit joint names or frame
-information where required by the receiver contract. See the `wolf_controller`
-MPC contract and `wolf_wbid` external-reference documentation before implementing
-a publisher.
+## Interfaces
 
-The retired navigation-specific interfaces (`MapAnnotation`, `MapAnnotations`,
-`Waypoint`, `Object`, `ObjectArray`, `Home`, `NavigationExecutionStatus`,
-`AddWaypoint`, `AddWaypoints`, `ComputeInference`, `GetNavigationCapabilities`)
-and the ROS 1 build are removed. Navigation is handled by the ROS 2 Nav2/Tactix
-integration; no legacy migration adapter is provided.
+The authoritative definitions are in [msg/](msg/), [srv/](srv/) and
+[CMakeLists.txt](CMakeLists.txt). The installed interface groups are:
+
+| Group | Message or service types |
+| --- | --- |
+| MPC transport | `MpcObservation`, `MpcState`, `MpcInput` |
+| Task and reference state | `Cartesian`, `CartesianTask`, `Com`, `ComTask`, `Postural`, `PosturalTask`, `Wrench`, `WrenchTask` |
+| Locomotion telemetry | `ControllerState`, `CapturePoint`, `ContactForces`, `FootHolds`, `FrictionCones`, `TerrainEstimation` |
+| Services | `Float32`, `SetPose`, `SetPoseStamped`, `String`, `TaskInfo`, `TaskName` |
+
+MPC state/input messages carry float arrays. Their lengths, order, named joint
+and contact mapping, frames and freshness requirements are enforced by the
+[controller MPC contract](https://github.com/graiola/wolf_controller/blob/master/docs/mpc_ros2_contract.md),
+not by the array type itself. Task references carry explicit joint names or
+frame information as required by the receiver. See the
+[WBID reference contract](https://github.com/graiola/wolf_wbid/blob/master/docs/external_mpc_references.md)
+before implementing a publisher. Navigation belongs to the consuming ROS 2 Nav2
+application rather than this interface package.
