@@ -1,3 +1,4 @@
+# Per-joint actual/reference/error arrays indexed by name, plus aggregate task cost.
 std_msgs/Header header
 string[] name
 float64[] position_actual
