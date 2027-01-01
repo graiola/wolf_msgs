@@ -25,6 +25,7 @@ The authoritative definitions are in [msg/](msg/), [srv/](srv/) and
 | Group | Message or service types |
 | --- | --- |
 | MPC transport | `MpcObservation`, `MpcState`, `MpcInput` |
+| Coupled MPC transport | `LocoManipulationObservation`, `LocoManipulationPolicy` |
 | Task and reference state | `Cartesian`, `CartesianTask`, `Com`, `ComTask`, `Postural`, `PosturalTask`, `Wrench`, `WrenchTask` |
 | Locomotion telemetry | `ControllerState`, `CapturePoint`, `ContactForces`, `FootHolds`, `FrictionCones`, `TerrainEstimation` |
 | Services | `Float32`, `SetPose`, `SetPoseStamped`, `String`, `TaskInfo`, `TaskName` |
@@ -37,3 +38,9 @@ frame information as required by the receiver. See the
 [WBID reference contract](https://github.com/graiola/wolf_wbid/blob/master/docs/external_mpc_references.md)
 before implementing a publisher. Navigation belongs to the consuming ROS 2 Nav2
 application rather than this interface package.
+
+The `spot_kinova_v1` profile uses version 3 and a separate observation and
+policy topic. The controller supplies an epoch for each active session. Policies
+echo that epoch and carry a strictly increasing sequence, a simulation stamp,
+and the complete set of base, foot, contact and actuator references. The
+actuator and foot arrays follow the names negotiated with the controller.

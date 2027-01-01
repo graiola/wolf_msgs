@@ -17,6 +17,8 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/ControllerState.msg"
   "msg/FootHolds.msg"
   "msg/FrictionCones.msg"
+  "msg/LocoManipulationObservation.msg"
+  "msg/LocoManipulationPolicy.msg"
   "msg/MpcInput.msg"
   "msg/MpcObservation.msg"
   "msg/MpcState.msg"
